@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔥 Xdr Ahelp - Alex Voice Changer FULL HOOK</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #f59e0b;
+      --accent: #ef4444;
+      --neon: #c026d3;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0c051f, #2a0a2e, #4c1d95, #3b0a1f);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: #fff;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    h1 {
+      font-size: 58px;
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(90deg, #fef08c, #f59e0b, #ef4444, #c026d3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 50px var(--primary), 0 0 90px var(--accent), 0 0 130px var(--neon);
+      animation: titleGlow 2.8s ease-in-out infinite alternate;
+      margin-bottom: 5px;
+    }
+
+    @keyframes titleGlow {
+      from { text-shadow: 0 0 40px var(--primary), 0 0 70px var(--accent); }
+      to { text-shadow: 0 0 60px var(--primary), 0 0 110px var(--accent), 0 0 160px var(--neon); }
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 24px;
+      color: #fed7aa;
+      text-shadow: 0 0 20px var(--primary);
+      margin-bottom: 25px;
+    }
+
+    .glass {
+      background: rgba(15, 5, 35, 0.88);
+      backdrop-filter: blur(22px);
+      border: 2px solid rgba(245, 158, 11, 0.5);
+      border-radius: 26px;
+      padding: 28px;
+      margin: 22px 0;
+      box-shadow: 0 15px 60px rgba(0,0,0,0.8),
+                  inset 0 0 30px rgba(245, 158, 11, 0.25);
+    }
+
+    .status {
+      text-align: center;
+      padding: 20px 40px;
+      border-radius: 50px;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 20px auto;
+      max-width: 440px;
+      border: 3px solid var(--primary);
+      box-shadow: 0 0 40px var(--primary);
+      transition: all 0.4s;
+    }
+
+    .status.running {
+      border-color: #10b981;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 30px #10b981; }
+      50% { box-shadow: 0 0 65px #10b981, 0 0 90px #34d399; }
+    }
+
+    button {
+      padding: 16px 32px;
+      margin: 6px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+
+    button:hover {
+      transform: translateY(-7px) scale(1.08);
+      box-shadow: 0 18px 45px rgba(245, 158, 11, 0.6);
+    }
+
+    .start {
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #ef4444);
+      font-size: 27px;
+      padding: 26px 70px;
+    }
+
+    .fullscreen-btn {
+      background: rgba(255,255,255,0.15);
+      padding: 14px 20px;
+      font-size: 18px;
+    }
+
+    .visualizer {
+      height: 195px;
+      background: #0a0514;
+      border-radius: 22px;
+      border: 3px solid var(--primary);
+      margin: 20px 0;
+      overflow: hidden;
+      box-shadow: 0 0 45px rgba(245, 158, 11, 0.5);
+    }
+
+    .label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 18px 0 8px;
+      text-shadow: 0 0 12px var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 13px;
+      accent-color: var(--primary);
+      background: rgba(255,255,255,0.18);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔥 XDR AHELP</h1>
+    <p class="subtitle">ALEX VOICE CHANGER — FULL HOOK ULTIMATE</p>
+
+    <div id="status" class="glass status">🔴 Đang dừng</div>
+
+    <div style="text-align:center; margin:25px 0;">
+      <button class="start" onclick="startVoiceChanger()">
+        <i class="fas fa-bolt"></i> BẮT ĐẦU NGAY
+      </button>
+      <button onclick="stopVoiceChanger()" style="background:#7f1d1d; padding:22px 48px; font-size:19px;">
+        <i class="fas fa-stop"></i> DỪNG
+      </button>
+      <button class="fullscreen-btn" onclick="toggleFullscreen()">
+        <i class="fas fa-expand"></i> Thu Phóng
+      </button>
+    </div>
+
+    <!-- Các phần còn lại giữ nguyên -->
+    <div class="glass">
+      <h2 style="text-align:center; color:#f59e0b; margin-bottom:18px;">🎭 PRESETS</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button onclick="applyPreset('normal')">Normal</button>
+        <button onclick="applyPreset('animeGirl')">Anime Girl</button>
+        <button onclick="applyPreset('animeBoy')">Anime Boy</button>
+        <button onclick="applyPreset('helium')">Helium</button>
+        <button onclick="applyPreset('chipmunk')">Chipmunk</button>
+        <button onclick="applyPreset('robot')">Robot</button>
+        <button onclick="applyPreset('demon')">Demon</button>
+        <button onclick="applyPreset('darth')">Darth Vader</button>
+        <button onclick="applyPreset('alien')">Alien</button>
+        <button onclick="applyPreset('deep')">Deep Voice</button>
+        <button onclick="applyPreset('oldman')">Ông Già</button>
+        <button onclick="applyPreset('baby')">Baby</button>
+      </div>
+    </div>
+
+    <div class="glass">
+      <h2 style="color:#f59e0b; margin-bottom:15px;">⚙️ ADVANCED EFFECTS</h2>
+      <div class="label">Pitch <span id="pitchValue">1.0x</span></div>
+      <input type="range" id="pitch" min="0.3" max="4" step="0.01" value="1">
+
+      <div class="label">Formant (Giới tính) <span id="formantValue">0</span></div>
+      <input type="range" id="formant" min="-800" max="800" step="10" value="0">
+
+      <div class="label">Gain <span id="gainValue">1.0</span></div>
+      <input type="range" id="gain" min="0.2" max="5" step="0.05" value="1">
+
+      <div class="label">Distortion <span id="distortValue">0</span></div>
+      <input type="range" id="distort" min="0" max="1" step="0.01" value="0">
+
+      <div class="label">Reverb <span id="reverbValue">0</span></div>
+      <input type="range" id="reverb" min="0" max="0.95" step="0.01" value="0">
+
+      <div class="label">Echo/Delay <span id="echoValue">0</span></div>
+      <input type="range" id="echo" min="0" max="1.2" step="0.01" value="0">
+
+      <div class="label">Bass Boost <span id="bassValue">0</span></div>
+      <input type="range" id="bass" min="-20" max="30" step="1" value="0">
+
+      <div class="label">Noise Gate <span id="gateValue">0</span></div>
+      <input type="range" id="gate" min="0" max="0.5" step="0.01" value="0.1">
+    </div>
+
+    <div class="glass">
+      <h2 style="color:#c026d3;">📤 PUSH AUDIO FILE</h2>
+      <input type="file" id="audioFile" accept="audio/*" style="width:100%; padding:12px; margin:12px 0; background:rgba(0,0,0,0.4); border-radius:12px; color:white;">
+      <button onclick="pushAudioFile()" style="background:linear-gradient(90deg,#7c3aed,#db2777); width:100%; font-size:18px; padding:18px;">
+        🚀 PHÁT FILE QUA VOICE CHANGER
+      </button>
+    </div>
+
+    <div class="glass">
+      <h2 style="color:#f59e0b; margin-bottom:15px;">🎵 SOUNDBOARD</h2>
+      <button onclick="playSound('laugh')">😂 Cười</button>
+      <button onclick="playSound('airhorn')">📢 Airhorn</button>
+      <button onclick="playSound('scream')">😱 Screaming</button>
+      <button onclick="playSound('bruh')">🤨 Bruh</button>
+      <button onclick="playSound('sad')">😢 Sad</button>
+    </div>
+
+    <div class="glass">
+      <div class="visualizer" id="visualizer"></div>
+    </div>
+
+    <div style="text-align:center; margin-top:10px;">
+      <button onclick="randomPreset()">🎲 Random</button>
+      <button onclick="toggleRecording()">⏺ Ghi Âm</button>
+      <button onclick="savePreset()">💾 Lưu Preset</button>
+      <button onclick="resetAll()">🔄 Reset All</button>
+    </div>
+  </div>
+
+  <script>
+    // === TOÀN BỘ CHỨC NĂNG CŨ GIỮ NGUYÊN ===
+    let audioContext, source, mediaStream, analyser, gainNode, distortionNode, delayNode, filterNode, formantFilter;
+    let isRunning = false;
+    let animationFrame, recorder, audioChunks = [];
+    let currentPreset = {};
+
+    async function startVoiceChanger() {
+      if (isRunning) return;
+      try {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        mediaStream = await navigator.mediaDevices.getUserMedia({ 
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } 
+        });
+
+        source = audioContext.createMediaStreamSource(mediaStream);
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 256;
+
+        gainNode = audioContext.createGain();
+        distortionNode = audioContext.createWaveShaper();
+        delayNode = audioContext.createDelay(5);
+        filterNode = audioContext.createBiquadFilter();
+        formantFilter = audioContext.createBiquadFilter();
+
+        filterNode.type = 'lowshelf';
+        formantFilter.type = 'peaking';
+        formantFilter.Q.value = 8;
+
+        source.connect(distortionNode);
+        distortionNode.connect(formantFilter);
+        formantFilter.connect(filterNode);
+        filterNode.connect(delayNode);
+        delayNode.connect(gainNode);
+        gainNode.connect(analyser);
+        analyser.connect(audioContext.destination);
+
+        isRunning = true;
+        document.getElementById('status').classList.add('running');
+        document.getElementById('status').innerHTML = '🟢 Đang chạy - Chọn mic Default trong Discord';
+        setupSliders();
+        applyPreset('normal');
+        startVisualizer();
+      } catch (e) {
+        alert("Lỗi: " + e.message);
+      }
+    }
+
+    function setupSliders() {
+      const sliders = ['pitch','formant','gain','distort','reverb','echo','bass','gate'];
+      sliders.forEach(id => {
+        const el = document.getElementById(id);
+        el.oninput = () => {
+          document.getElementById(id + 'Value').textContent = el.value + (id==='pitch'?'x':'');
+          updateAudioEffect(id, +el.value);
+        };
+      });
+    }
+
+    function updateAudioEffect(type, value) {
+      if (!audioContext) return;
+      switch(type) {
+        case 'gain': gainNode.gain.value = value; break;
+        case 'distort': distortionNode.curve = makeDistortionCurve(value * 400); break;
+        case 'echo': delayNode.delayTime.value = value; break;
+        case 'bass': filterNode.gain.value = value; break;
+        case 'formant': formantFilter.frequency.value = 800 + value; break;
+      }
+    }
+
+    function makeDistortionCurve(amount) {
+      const n = 44100;
+      const curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = i * 2 / n - 1;
+        curve[i] = Math.tanh(x * amount);
+      }
+      return curve;
+    }
+
+    function applyPreset(name) {
+      const presets = {
+        normal:     {p:1, f:0, g:1, d:0, r:0, e:0, b:0},
+        animeGirl:  {p:1.65, f:220, g:1.25, d:0.1, r:0.25, e:0.15, b:5},
+        animeBoy:   {p:1.35, f:80, g:1.2, d:0.15, r:0.2, e:0.2, b:8},
+        helium:     {p:2.4, f:350, g:1.3, d:0.05, r:0.1, e:0.1, b:-10},
+        chipmunk:   {p:2.7, f:450, g:1.15, d:0.08, r:0.15, e:0.12, b:-15},
+        robot:      {p:0.92, f:-180, g:1.5, d:0.75, r:0.3, e:0.4, b:12},
+        demon:      {p:0.68, f:-380, g:1.75, d:0.88, r:0.45, e:0.5, b:20},
+        darth:      {p:0.65, f:-420, g:1.6, d:0.8, r:0.6, e:0.65, b:18},
+        alien:      {p:1.2, f:150, g:1.4, d:0.65, r:0.55, e:0.7, b:10},
+        deep:       {p:0.75, f:-300, g:1.45, d:0.4, r:0.35, e:0.3, b:22},
+        oldman:     {p:0.85, f:-250, g:1.1, d:0.45, r:0.4, e:0.25, b:15},
+        baby:       {p:2.1, f:380, g:1.4, d:0.2, r:0.3, e:0.18, b:-12}
+      };
+
+      const p = presets[name];
+      document.getElementById('pitch').value = p.p;
+      document.getElementById('formant').value = p.f;
+      document.getElementById('gain').value = p.g;
+      document.getElementById('distort').value = p.d;
+      document.getElementById('reverb').value = p.r;
+      document.getElementById('echo').value = p.e;
+      document.getElementById('bass').value = p.b;
+
+      ['pitch','formant','gain','distort','reverb','echo','bass'].forEach(id => 
+        document.getElementById(id).dispatchEvent(new Event('input'))
+      );
+    }
+
+    function randomPreset() {
+      const keys = ['normal','animeGirl','animeBoy','helium','chipmunk','robot','demon','darth','alien','deep','oldman','baby'];
+      applyPreset(keys[Math.floor(Math.random()*keys.length)]);
+    }
+
+    function startVisualizer() {
+      const vis = document.getElementById('visualizer');
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      function draw() {
+        if (!isRunning) return;
+        analyser.getByteFrequencyData(data);
+        let html = '';
+        for (let i = 0; i < 60; i++) {
+          const h = Math.min(185, data[i] * 0.9);
+          html += `<div style="display:inline-block;width:5px;height:${h}px;background:linear-gradient(to top, #f59e0b, #ef4444, #c026d3);margin:1px;vertical-align:bottom;"></div>`;
+        }
+        vis.innerHTML = html;
+        animationFrame = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    async function pushAudioFile() {
+      if (!isRunning) return alert("Nhấn BẮT ĐẦU trước!");
+      const file = document.getElementById('audioFile').files[0];
+      if (!file) return alert("Chưa chọn file!");
+
+      const buffer = await audioContext.decodeAudioData(await file.arrayBuffer());
+      const audioSrc = audioContext.createBufferSource();
+      audioSrc.buffer = buffer;
+      audioSrc.connect(distortionNode);
+      audioSrc.start();
+      alert(`Đang phát: ${file.name}`);
+    }
+
+    let isRecording = false;
+    function toggleRecording() {
+      if (!mediaStream) return alert("Chưa bật voice changer!");
+      if (!isRecording) {
+        audioChunks = [];
+        recorder = new MediaRecorder(mediaStream);
+        recorder.ondataavailable = e => audioChunks.push(e.data);
+        recorder.onstop = () => {
+          const blob = new Blob(audioChunks, {type: 'audio/webm'});
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `XdrAhelp_${Date.now()}.webm`;
+          a.click();
+        };
+        recorder.start();
+        isRecording = true;
+        alert("🔴 Đang ghi âm... Nhấn lại để dừng và tải file.");
+      } else {
+        recorder.stop();
+        isRecording = false;
+      }
+    }
+
+    function playSound(type) {
+      if (!isRunning) return;
+      const urls = {
+        laugh: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+        airhorn: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+        scream: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3",
+        bruh: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3",
+        sad: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3"
+      };
+      const audio = new Audio(urls[type]);
+      audio.volume = 0.8;
+      audio.play();
+    }
+
+    function savePreset() {
+      const name = prompt("Nhập tên preset muốn lưu:");
+      if (!name) return;
+      currentPreset = {
+        pitch: document.getElementById('pitch').value,
+        formant: document.getElementById('formant').value,
+        gain: document.getElementById('gain').value,
+        distort: document.getElementById('distort').value,
+        reverb: document.getElementById('reverb').value,
+        echo: document.getElementById('echo').value,
+        bass: document.getElementById('bass').value
+      };
+      localStorage.setItem('savedPreset_' + name, JSON.stringify(currentPreset));
+      alert(`Đã lưu preset: ${name}`);
+    }
+
+    function stopVoiceChanger() {
+      if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+      if (audioContext) audioContext.close();
+      isRunning = false;
+      document.getElementById('status').classList.remove('running');
+      document.getElementById('status').innerHTML = '🔴 Đã dừng';
+      document.getElementById('visualizer').innerHTML = '';
+    }
+
+    function resetAll() {
+      stopVoiceChanger();
+      setTimeout(startVoiceChanger, 500);
+    }
+
+    // === NÚT THU PHÓNG MỚI ===
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          alert("Không thể vào chế độ toàn màn hình: " + err.message);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    window.addEventListener('beforeunload', stopVoiceChanger);
+  </script>
+</body>
+  </html>
